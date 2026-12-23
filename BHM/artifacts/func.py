@@ -32,9 +32,7 @@ def remove_pps_outliners(df):
     for key, subdf in df.groupby("location"):
         m = np.mean(subdf.price_per_sqft)
         st = np.std(subdf.price_per_sqft)
-        reduced_df = subdf[
-            (subdf.price_per_sqft > (m - st)) & (subdf.price_per_sqft <= (m + st))
-        ]
+        reduced_df = subdf[(subdf.price_per_sqft > (m - st)) & (subdf.price_per_sqft <= (m + st))]
         df_out = pd.concat([df_out, reduced_df], ignore_index=True)
     return df_out
 
@@ -45,9 +43,7 @@ def plot_scatter_chart(df, location):
     matplotlib.rcParams["figure.figsize"] = (15, 10)
     plt.figure()
     plt.scatter(bhk2.total_sqft, bhk2.price, color="blue", label="2 BHK", s=50)
-    plt.scatter(
-        bhk3.total_sqft, bhk3.price, marker="+", color="green", label="3 BHK", s=50
-    )
+    plt.scatter(bhk3.total_sqft, bhk3.price, marker="+", color="green", label="3 BHK", s=50)
     plt.xlabel("Total Square Feet Area")
     plt.ylabel("Price (Lakh Indian Rupees)")
     plt.title(location)
@@ -97,9 +93,7 @@ def find_best_model_using_gridsearchcv(X, y):
     scores = []
     cv = ShuffleSplit(n_splits=5, test_size=0.2, random_state=0)
     for algo_name, config in algos.items():
-        gs = GridSearchCV(
-            config["model"], config["params"], cv=cv, return_train_score=False
-        )
+        gs = GridSearchCV(config["model"], config["params"], cv=cv, return_train_score=False)
         gs.fit(X, y)
         scores.append(
             {

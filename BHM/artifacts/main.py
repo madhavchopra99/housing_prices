@@ -25,15 +25,11 @@ df5["price_per_sqft"] = df5["price"] * 1_00_000 / df5["total_sqft"]
 
 df5.location = df5.location.apply(lambda x: x.strip())
 
-location_stats = (
-    df5.groupby("location")["location"].agg("count").sort_values(ascending=False)
-)
+location_stats = df5.groupby("location")["location"].agg("count").sort_values(ascending=False)
 
 location_stats_less_than_10 = location_stats[location_stats <= 10]
 
-df5.location = df5.location.apply(
-    lambda x: "other" if x in location_stats_less_than_10 else x
-)
+df5.location = df5.location.apply(lambda x: "other" if x in location_stats_less_than_10 else x)
 
 df6 = df5[~(df5.total_sqft / df5.bhk < 300)]
 
@@ -55,9 +51,7 @@ X = df12.drop("price", axis="columns")
 
 y = df12.price
 
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=10
-)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=10)
 
 lr_clf = LinearRegression()
 lr_clf.fit(X_train, y_train)

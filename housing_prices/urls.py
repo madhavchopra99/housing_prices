@@ -19,13 +19,13 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path
 
-from BHM import views as BHM
+from BHM import views
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("", BHM.home, name="home"),
-    path("get_location_names/", BHM.get_location_names, name="get_location_names"),
-    path("predict_home_price/", BHM.predict_home_price, name="predict_home_price"),
+    path("", views.home, name="home"),
+    path("get_location_names/", views.get_location_names, name="get_location_names"),
+    path("predict_home_price/", views.predict_home_price, name="predict_home_price"),
 ]
 
 if settings.DEBUG:

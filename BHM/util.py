@@ -42,7 +42,7 @@ def load_saved_artifacts() -> None:
 
     filename = os.path.join(dir, "artifacts/columns.json")
 
-    with open(filename, "r") as f:
+    with open(filename) as f:
         __data_columns = json.load(f)["data_columns"]
         __locations = __data_columns[3:]
 

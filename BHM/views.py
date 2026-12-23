@@ -26,11 +26,7 @@ def predict_home_price(request: HttpRequest) -> JsonResponse | None:
         bath = int(form["bath"])
 
         response = JsonResponse(
-            {
-                "estimated_price": util.get_estimated_price(
-                    location, total_sqft, bhk, bath
-                )
-            }
+            {"estimated_price": util.get_estimated_price(location, total_sqft, bhk, bath)}
         )
     else:
         return None
